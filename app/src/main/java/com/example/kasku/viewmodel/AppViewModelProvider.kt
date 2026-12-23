@@ -10,9 +10,11 @@ object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer {
             AuthViewModel(kasKuApp().container.authRepository)
+            KategoriViewModel(kasKuApp().container.kategoriRepository)
         }
     }
 }
+
 
 fun CreationExtras.kasKuApp(): KasKuApplication =
     (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as KasKuApplication)
