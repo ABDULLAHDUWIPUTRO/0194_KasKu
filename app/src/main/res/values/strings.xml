@@ -1,3 +1,19 @@
 <resources>
-    <string name="app_name">0194_KasKu</string>
+    <string name="app_name">KasKu</string>
+    <string name="login_title">Masuk ke KasKu</string>
+    <string name="register_title">Buat Akun KasKu</string>
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_transaksi">Transaksi</string>
+    <string name="nav_dompet">Dompet</string>
+    <string name="nav_anggaran">Anggaran</string>
+    <string name="nav_target">Target</string>
+    <string name="nav_kategori">Kategori</string>
+    <string name="nav_laporan">Laporan Tersimpan</string>
+    <string name="action_simpan">Simpan</string>
+    <string name="action_batal">Batal</string>
+    <string name="action_hapus">Hapus</string>
+    <string name="action_logout">Keluar</string>
+    <string name="confirm_delete_title">Konfirmasi Hapus</string>
+    <string name="confirm_delete_message">Apakah Anda yakin ingin menghapus data ini?</string>
+    <string name="empty_data">Belum ada data untuk ditampilkan.</string>
 </resources>
