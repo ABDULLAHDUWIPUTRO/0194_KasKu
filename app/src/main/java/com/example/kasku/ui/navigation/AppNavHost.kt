@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.kasku.ui.screen.KategoriScreen
 import com.example.kasku.ui.screen.LoginScreen
 import com.example.kasku.ui.screen.RegisterScreen
 import com.example.kasku.viewmodel.AppViewModelProvider
@@ -62,7 +63,7 @@ fun AppNavHost(
         }
 
         composable(Routes.KATEGORI) {
-            PlaceholderScreen("Kelola Kategori (Admin)", Routes.KATEGORI, "admin", navController, doLogout)
+            KategoriScreen(navController = navController, onLogout = doLogout)
         }
 
         composable(Routes.BERANDA) {
