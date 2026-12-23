@@ -1,0 +1,18 @@
+package com.example.kasku.viewmodel
+
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.kasku.KasKuApplication
+
+object AppViewModelProvider {
+    val Factory = viewModelFactory {
+        initializer {
+            AuthViewModel(kasKuApp().container.authRepository)
+        }
+    }
+}
+
+fun CreationExtras.kasKuApp(): KasKuApplication =
+    (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as KasKuApplication)
