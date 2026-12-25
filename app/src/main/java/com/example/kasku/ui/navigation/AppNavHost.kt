@@ -17,6 +17,7 @@ import com.example.kasku.viewmodel.AppViewModelProvider
 import com.example.kasku.viewmodel.AuthViewModel
 import com.example.kasku.ui.screen.DompetScreen
 import com.example.kasku.ui.screen.BerandaScreen
+import com.example.kasku.ui.screen.TransaksiScreen
 
 @Composable
 fun AppNavHost(
@@ -73,7 +74,7 @@ fun AppNavHost(
         }
 
         composable(Routes.TRANSAKSI) {
-            PlaceholderScreen("Transaksi", Routes.TRANSAKSI, "pengguna", navController, doLogout)
+            TransaksiScreen(navController = navController, onLogout = doLogout)
         }
 
         composable(Routes.DOMPET) {
