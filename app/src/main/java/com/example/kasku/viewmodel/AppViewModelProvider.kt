@@ -12,6 +12,7 @@ object AppViewModelProvider {
             AuthViewModel(kasKuApp().container.authRepository)
             KategoriViewModel(kasKuApp().container.kategoriRepository)
             DompetViewModel(kasKuApp().container.dompetRepository)
+            BerandaViewModel(kasKuApp().container.transaksiRepository)
         }
     }
 }
