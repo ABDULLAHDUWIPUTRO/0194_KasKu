@@ -13,6 +13,11 @@ object AppViewModelProvider {
             KategoriViewModel(kasKuApp().container.kategoriRepository)
             DompetViewModel(kasKuApp().container.dompetRepository)
             BerandaViewModel(kasKuApp().container.transaksiRepository)
+            TransaksiViewModel(
+                kasKuApp().container.transaksiRepository,
+                kasKuApp().container.dompetRepository,
+                kasKuApp().container.kategoriRepository
+            )
         }
     }
 }
