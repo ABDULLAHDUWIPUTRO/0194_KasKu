@@ -6,6 +6,7 @@ import com.example.kasku.data.remote.ApiService
 import com.example.kasku.data.remote.RetrofitClient
 import com.example.kasku.data.repository.AuthRepository
 import com.example.kasku.data.repository.KategoriRepository
+import com.example.kasku.data.repository.DompetRepository
 
 class AppContainer(context: Context) {
     val sessionManager = SessionManager(context)
@@ -13,4 +14,6 @@ class AppContainer(context: Context) {
     val authRepository = AuthRepository(apiService, sessionManager)
 
     val kategoriRepository = KategoriRepository(apiService)
+
+    val dompetRepository = DompetRepository(apiService)
 }
