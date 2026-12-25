@@ -11,6 +11,7 @@ object AppViewModelProvider {
         initializer {
             AuthViewModel(kasKuApp().container.authRepository)
             KategoriViewModel(kasKuApp().container.kategoriRepository)
+            DompetViewModel(kasKuApp().container.dompetRepository)
         }
     }
 }
