@@ -20,6 +20,15 @@ import com.example.kasku.ui.screen.BerandaScreen
 import com.example.kasku.ui.screen.TransaksiScreen
 import com.example.kasku.ui.screen.AnggaranScreen
 import com.example.kasku.ui.screen.TargetScreen
+import android.widget.Toast
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.platform.LocalContext
+import com.example.kasku.KasKuApplication
+import com.example.kasku.ui.screen.LaporanTersimpanScreen
 
 @Composable
 fun AppNavHost(
@@ -76,7 +85,31 @@ fun AppNavHost(
         }
 
         composable(Routes.TRANSAKSI) {
-            TransaksiScreen(navController = navController, onLogout = doLogout)
+            val context = LocalContext.current
+            val helper = remember { (context.applicationContext as KasKuApplication).container.csvReportHelper }
+            TransaksiScreen(
+                navController = navController,
+                onLogout = doLogout,
+                topBarActions = { items ->
+                    IconButton(onClick = {
+                        if (items.isEmpty()) {
+                            Toast.makeText(context, "Tidak ada transaksi untuk disimpan.", Toast.LENGTH_SHORT).show()
+                        } else {
+                            val saved = helper.saveReport(items)
+                            Toast.makeText(context, "Tersimpan: ${saved.name}", Toast.LENGTH_SHORT).show()
+                        }
+                    }) {
+                        Icon(Icons.Default.Save, contentDescription = "Simpan CSV")
+                    }
+                    IconButton(onClick = { navController.navigate(Routes.LAPORAN) }) {
+                        Icon(Icons.Default.FolderOpen, contentDescription = "Laporan Tersimpan")
+                    }
+                }
+            )
+        }
+
+        composable(Routes.LAPORAN) {
+            LaporanTersimpanScreen(onBack = { navController.popBackStack() })
         }
 
         composable(Routes.DOMPET) {
