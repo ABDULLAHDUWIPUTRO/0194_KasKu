@@ -10,18 +10,30 @@ object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer {
             AuthViewModel(kasKuApp().container.authRepository)
+        }
+        initializer {
             KategoriViewModel(kasKuApp().container.kategoriRepository)
+        }
+        initializer {
             DompetViewModel(kasKuApp().container.dompetRepository)
+        }
+        initializer {
             BerandaViewModel(kasKuApp().container.transaksiRepository)
+        }
+        initializer {
             TransaksiViewModel(
                 kasKuApp().container.transaksiRepository,
                 kasKuApp().container.dompetRepository,
                 kasKuApp().container.kategoriRepository
             )
+        }
+        initializer {
             AnggaranViewModel(
                 kasKuApp().container.anggaranRepository,
                 kasKuApp().container.kategoriRepository
             )
+        }
+        initializer {
             TargetViewModel(
                 kasKuApp().container.targetRepository,
                 kasKuApp().container.dompetRepository
@@ -29,7 +41,6 @@ object AppViewModelProvider {
         }
     }
 }
-
 
 fun CreationExtras.kasKuApp(): KasKuApplication =
     (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as KasKuApplication)
