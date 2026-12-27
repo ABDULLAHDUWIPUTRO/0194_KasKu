@@ -10,6 +10,7 @@ import com.example.kasku.data.repository.DompetRepository
 import com.example.kasku.data.repository.TransaksiRepository
 import com.example.kasku.data.repository.AnggaranRepository
 import com.example.kasku.data.repository.TargetRepository
+import com.example.kasku.data.local.CsvReportHelper
 
 class AppContainer(context: Context) {
     val sessionManager = SessionManager(context)
@@ -25,4 +26,6 @@ class AppContainer(context: Context) {
     val anggaranRepository = AnggaranRepository(apiService)
 
     val targetRepository = TargetRepository(apiService)
+
+    val csvReportHelper = CsvReportHelper(context)
 }
