@@ -22,6 +22,10 @@ object AppViewModelProvider {
                 kasKuApp().container.anggaranRepository,
                 kasKuApp().container.kategoriRepository
             )
+            TargetViewModel(
+                kasKuApp().container.targetRepository,
+                kasKuApp().container.dompetRepository
+            )
         }
     }
 }
