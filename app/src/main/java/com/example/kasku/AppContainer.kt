@@ -9,6 +9,7 @@ import com.example.kasku.data.repository.KategoriRepository
 import com.example.kasku.data.repository.DompetRepository
 import com.example.kasku.data.repository.TransaksiRepository
 import com.example.kasku.data.repository.AnggaranRepository
+import com.example.kasku.data.repository.TargetRepository
 
 class AppContainer(context: Context) {
     val sessionManager = SessionManager(context)
@@ -22,4 +23,6 @@ class AppContainer(context: Context) {
     val transaksiRepository = TransaksiRepository(apiService)
 
     val anggaranRepository = AnggaranRepository(apiService)
+
+    val targetRepository = TargetRepository(apiService)
 }
