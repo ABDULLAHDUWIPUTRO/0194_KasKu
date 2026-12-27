@@ -18,6 +18,7 @@ import com.example.kasku.viewmodel.AuthViewModel
 import com.example.kasku.ui.screen.DompetScreen
 import com.example.kasku.ui.screen.BerandaScreen
 import com.example.kasku.ui.screen.TransaksiScreen
+import com.example.kasku.ui.screen.AnggaranScreen
 
 @Composable
 fun AppNavHost(
@@ -82,7 +83,7 @@ fun AppNavHost(
         }
 
         composable(Routes.ANGGARAN) {
-            PlaceholderScreen("Anggaran Bulanan", Routes.ANGGARAN, "pengguna", navController, doLogout)
+            AnggaranScreen(navController = navController, onLogout = doLogout)
         }
 
         composable(Routes.TARGET) {
